@@ -1,5 +1,27 @@
 {
-  "hotkey_play": "f8",
-  "hotkey_stop": "f10",
-  "hotkey_pause": "f9"
+  "hotkey_play": "1",
+  "hotkey_stop": "2",
+  "hotkey_pause": "3",
+  "hotkey_speed_down": "[",
+  "hotkey_speed_up": "]",
+  "hotkey_speed_reset": "\\",
+  "humanize_enabled": true,
+  "humanize_error_rate": 0.02,
+  "humanize_jitter_ms": 10.0,
+  "humanize_strum_ms": 6,
+  "genshin_only": true,
+  "auto_stop_on_esc": true,
+  "auto_pause_on_blur": false,
+  "playback_mode": "stop",
+  "shuffle_enabled": false,
+  "target_instrument": "genshin",
+  "overlay_state": {
+    "x": 362,
+    "y": 353,
+    "opacity": 0.95,
+    "compact": false
+  },
+  "humanize_mistake_enabled": false,
+  "key_hold_ms": 26,
+  "humanize_max_fingers": 0
 }

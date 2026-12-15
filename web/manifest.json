@@ -4,8 +4,8 @@
   "description": "Studio luyện đàn và phát nhạc cho Genshin Impact & Sky: Children of the Light",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#130D18",
-  "theme_color": "#130D18",
+  "background_color": "#08090d",
+  "theme_color": "#08090d",
   "orientation": "any",
   "icons": [
     {
@@ -25,7 +25,7 @@
   "shortcuts": [
     {
       "name": "Visual Lyre",
-      "url": "./index.html?view=lyre",
+      "url": "./index.html?view=live",
       "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
     },
     {

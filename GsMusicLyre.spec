@@ -1,21 +1,23 @@
 # -*- mode: python ; coding: utf-8 -*-
-from PyInstaller.utils.hooks import collect_data_files, collect_submodules
+import os
 
-extra_datas = [('web', 'web'), ('songs', 'songs'), ('assets', 'assets')]
-extra_datas += collect_data_files('customtkinter')
+extra_datas = [('web', 'web'), ('GsMusicLyre.ico', '.')]
+if os.path.isdir('songs') and os.listdir('songs'):
+    extra_datas.append(('songs', 'songs'))
 
 a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
     datas=extra_datas,
-    hiddenimports=collect_submodules('customtkinter'),
+    hiddenimports=[],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
     excludes=[
-        'numpy', 'scipy', 'pandas', 'matplotlib', 'cryptography',
-        'unittest', 'pydoc'
+        'customtkinter', 'pywin32', 'win32api', 'win32con', 'pywintypes', 'pythoncom',
+        'numpy', 'scipy', 'pandas', 'matplotlib', 'cryptography', 'PIL',
+        'sqlite3', 'unittest', 'pydoc', 'doctest', 'pdb', 'xmlrpc'
     ],
     noarchive=False,
     optimize=2,
@@ -32,7 +34,7 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=False,
+    upx=True,
     upx_exclude=[],
     runtime_tmpdir=None,
     console=False,

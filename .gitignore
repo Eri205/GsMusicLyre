@@ -2,6 +2,9 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.venv/
+venv/
+.pytest_cache/
 
 # PyInstaller / Build Artifacts
 build/
@@ -19,6 +22,7 @@ build_temp/
 # Local / Temporary App Data
 data/.initialized
 data/library_cache.json
+data/*.tmp
 
 # Logs and runtime traces
 *.log
@@ -35,3 +39,6 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+# Tailwind build tooling
+tools/tailwind/node_modules/

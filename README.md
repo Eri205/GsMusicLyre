@@ -40,12 +40,13 @@
 - Điều chỉnh tốc độ phát từ 0.5x đến 2.0x.
 - Tắt/bật từng track MIDI (tự động ngắt track trống).
 
-### 6. ⚡ Phím Nóng Toàn Cục
-- **`F8`**: Phát / Tạm dừng (Play / Resume / Pause)
-- **`F9`**: Tạm dừng (Pause)
-- **`F10`**: Dừng khẩn cấp (Panic Stop)
-- **`F11`**: Bật / Tắt cửa sổ nổi In-game
-- **`F12`**: Đổi nhanh nhạc cụ (Lyre / Zither / Vintage / Drum)
+### 6. ⚡ Phím Nóng Toàn Cục (Có thể tùy chỉnh)
+- **`1`** hoặc **`F8`**: Phát / Tiếp tục / Tạm dừng (Play / Resume / Pause)
+- **`2`** hoặc **`F9`**: Dừng hẳn & về đầu bài (Stop)
+- **`3`**: Tạm dừng riêng biệt (Pause)
+- **`[`** / **`]`**: Giảm / Tăng tốc độ phát trực tiếp trong game (±0.05x)
+- **`F11`**: Bật / Tắt cửa sổ nổi In-Game Overlay
+- **`F12`**: Ngắt khẩn cấp & nhả toàn bộ phím (Panic Stop)
 
 ---
 

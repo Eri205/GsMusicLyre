@@ -1,24 +1,35 @@
 /**
  * web/sw.js
  * Service Worker for GsMusicLyre Progressive Web App (PWA)
- * Enables 100% offline playback, instant launching, and caching.
+ * Enables 100% offline playback (including lazy-loaded standalone engine, built-in songs,
+ * and cross-origin Material Symbols / Google Fonts) with Stale-While-Revalidate caching.
  */
 
-const CACHE_NAME = 'gsmusiclyre-v1';
+const CACHE_NAME = 'gsmusiclyre-v12-pro';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
+  './css/tailwind.min.css',
   './css/liquid_glass.css',
-  './js/builtin_songs.js',
-  './js/standalone_player.js',
   './js/app.js',
+  './js/standalone_player.js',
+  './js/builtin_songs.js',
   './assets/favicon.ico',
-  './assets/logo_avatar.png',
-  './assets/logo_transparent.png',
+  './assets/logo_header.png',
   './assets/icon-192.png',
   './assets/icon-512.png'
 ];
+
+function isCacheableResponse(request, response) {
+  if (!response || response.status !== 200) return false;
+  if (response.type === 'basic') return true;
+  if (response.type === 'cors') {
+    const url = request.url || '';
+    return url.includes('fonts.googleapis.com') || url.includes('fonts.gstatic.com');
+  }
+  return false;
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -45,15 +56,23 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests
   if (event.request.method !== 'GET') return;
 
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.protocol !== 'http:' && reqUrl.protocol !== 'https:') return;
+
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
+    caches.match(event.request).then((exactMatch) => {
+      if (exactMatch) return exactMatch;
+      if (reqUrl.origin === self.location.origin) {
+        return caches.match(event.request, { ignoreSearch: true });
+      }
+      return null;
+    }).then((cachedResponse) => {
       if (cachedResponse) {
-        // Return from cache, but update cache in background
+        // Stale-While-Revalidate: return cached immediately and refresh in background
         fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
+          if (isCacheableResponse(event.request, networkResponse)) {
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(event.request, networkResponse);
             });
@@ -61,8 +80,9 @@ self.addEventListener('fetch', (event) => {
         }).catch(() => {});
         return cachedResponse;
       }
+
       return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== 'basic') {
+        if (!isCacheableResponse(event.request, response)) {
           return response;
         }
         const responseToCache = response.clone();
@@ -71,7 +91,6 @@ self.addEventListener('fetch', (event) => {
         });
         return response;
       }).catch(() => {
-        // Fallback to cached index.html for navigation
         if (event.request.mode === 'navigate') {
           return caches.match('./index.html');
         }
