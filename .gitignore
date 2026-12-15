@@ -22,7 +22,13 @@ build_temp/
 # Local / Temporary App Data
 data/.initialized
 data/library_cache.json
+data/song_prefs.json
 data/*.tmp
+
+# Local dev scripts & test/build tooling (kept locally, excluded from public repo)
+Chay_GsMusicLyre_Admin.bat
+tests/
+tools/
 
 # Logs and runtime traces
 *.log
